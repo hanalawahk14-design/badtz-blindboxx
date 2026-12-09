@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>一起來拆酷企鵝盲盒吧！抽出最適合你的酷企鵝🕶️🐧</title>
+  <style>
+    :root {
+      --bg: #0B0C10;
+      --surface: #13151C;
+      --surface-2: #1B1E29;
+      --purple: #A855F7;
+      --purple-bright: #C084FC;
+      --purple-dim: rgba(168, 85, 247, 0.16);
+      --text: #F5F3FF;
+      --text-sub: #A7A2BD;
+      --border: 1.5px solid rgba(168, 85, 247, 0.45);
+      --glow: 0 0 24px rgba(168, 85, 247, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(168, 85, 247, 0.22), transparent 42%),
+        radial-gradient(circle at 84% 78%, rgba(168, 85, 247, 0.16), transparent 45%),
+        linear-gradient(to right, rgba(168, 85, 247, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(168, 85, 247, 0.05) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+      line-height: 1.65;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 36px 20px 80px;
+    }
+
+    .blindbox-card {
+      background: linear-gradient(160deg, rgba(27, 30, 41, 0.95), rgba(19, 21, 28, 0.97));
+      border: var(--border);
+      border-radius: 22px;
+      padding: 28px 24px;
+      box-shadow: var(--glow), 0 18px 40px rgba(0, 0, 0, 0.55);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .blindbox-card::before {
+      content: "";
+      position: absolute;
+      inset: 9px;
+      border: 1.5px dashed rgba(192, 132, 252, 0.35);
+      border-radius: 15px;
+      pointer-events: none;
+    }
+
+    .series-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--purple-dim);
+      color: var(--purple-bright);
+      border: 1px solid rgba(168, 85, 247, 0.55);
+      border-radius: 999px;
+      padding: 4px 13px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+    }
+
+    h1 {
+      margin: 14px 0 10px;
+      font-size: clamp(1.65rem, 4.4vw, 2.35rem);
+      line-height: 1.24;
+      font-weight: 900;
+    }
+
+    h1 span {
+      color: var(--purple-bright);
+      text-shadow: 0 0 18px rgba(168, 85, 247, 0.45);
+    }
+
+    .desc {
+      margin: 0 0 20px;
+      color: var(--text-sub);
+      font-size: 0.98rem;
+    }
+
+    /* 封面四款預覽 */
+    .lineup-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 600px) {
+      .lineup-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .lineup-slot {
+      background: var(--bg);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      border-radius: 14px;
+      padding: 12px 8px;
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+
+    .lineup-code {
+      display: block;
+      color: var(--purple-bright);
+      font-size: 0.75rem;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+
+    .btn {
+      border: 1.5px solid var(--purple);
+      border-radius: 12px;
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.96rem;
+      padding: 11px 20px;
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: rgba(168, 85, 247, 0.24);
+      transform: translateY(-1px);
+      box-shadow: 0 0 16px rgba(168, 85, 247, 0.35);
+    }
+
+    .btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .btn-purple {
+      background: linear-gradient(135deg, #9333EA 0%, #A855F7 100%);
+      color: #fff;
+      border-color: var(--purple-bright);
+      box-shadow: 0 0 20px rgba(168, 85, 247, 0.42);
+    }
+
+    .btn-purple:hover:not(:disabled) {
+      background: linear-gradient(135deg, #A855F7 0%, #C084FC 100%);
+      color: #0B0C10;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--purple-bright);
+      margin-bottom: 8px;
+    }
+
+    .progress-track {
+      height: 10px;
+      background: var(--bg);
+      border: 1px solid rgba(168, 85, 247, 0.4);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #7E22CE, #C084FC);
+      box-shadow: 0 0 12px rgba(168, 85, 247, 0.65);
+      transition: width 0.25s ease;
+    }
+
+    .q-title {
+      margin: 0 0 18px;
+      font-size: 1.26rem;
+      font-weight: 800;
+      line-height: 1.4;
+    }
+
+    .options-grid {
+      display: grid;
+      gap: 11px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--bg);
+      border: 1.5px solid rgba(168, 85, 247, 0.35);
+      border-radius: 14px;
+      padding: 13px 16px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .opt-btn:hover {
+      border-color: var(--purple-bright);
+      background: rgba(168, 85, 247, 0.15);
+      transform: translateX(3px);
+    }
+
+    .opt-btn.active {
+      border-color: var(--purple-bright);
+      background: rgba(168, 85, 247, 0.28);
+      box-shadow: 0 0 14px rgba(168, 85, 247, 0.3);
+    }
+
+    .opt-badge {
+      background: var(--purple);
+      color: #0B0C10;
+      border-radius: 7px;
+      padding: 2px 8px;
+      font-size: 0.82rem;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .reveal-box {
+      background: var(--bg);
+      border: 1.5px solid rgba(168, 85, 247, 0.55);
+      border-radius: 18px;
+      padding: 24px 18px;
+      margin-bottom: 20px;
+      text-align: center;
+      box-shadow: inset 0 0 32px rgba(168, 85, 247, 0.14);
+      animation: popIn 0.35s ease;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.94); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .rarity-pill {
+      display: inline-block;
+      background: rgba(168, 85, 247, 0.2);
+      border: 1px solid var(--purple-bright);
+      color: var(--purple-bright);
+      border-radius: 6px;
+      padding: 2px 10px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      margin-bottom: 12px;
+    }
+
+    .fig-photo {
+      width: 184px;
+      height: 184px;
+      object-fit: contain;
+      background: radial-gradient(circle, rgba(168, 85, 247, 0.24) 0%, rgba(19, 21, 28, 0.9) 75%);
+      border-radius: 18px;
+      border: 2px solid var(--purple-bright);
+      box-shadow: 0 10px 24px rgba(168, 85, 247, 0.35);
+      margin: 4px auto 14px;
+      display: block;
+      padding: 8px;
+    }
+
+    .fig-fallback {
+      width: 184px;
+      height: 184px;
+      margin: 4px auto 14px;
+      border-radius: 18px;
+      border: 1.5px dashed rgba(192, 132, 252, 0.6);
+      background: rgba(168, 85, 247, 0.1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px;
+      color: var(--text-sub);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .fig-name {
+      margin: 0 0 6px;
+      font-size: 1.65rem;
+      font-weight: 900;
+    }
+
+    .fig-quote {
+      margin: 0;
+      color: var(--purple-bright);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .trait-box {
+      background: rgba(168, 85, 247, 0.1);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      border-radius: 14px;
+      padding: 15px 17px;
+      margin-bottom: 18px;
+    }
+
+    .trait-box h3 {
+      margin: 0 0 6px;
+      font-size: 0.98rem;
+      color: var(--purple-bright);
+    }
+
+    .trait-box p {
+      margin: 0;
+      color: var(--text-sub);
+      font-size: 0.94rem;
+    }
+
+    .collection-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .collection-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .mini-slot {
+      background: var(--bg);
+      border: 1px solid rgba(168, 85, 247, 0.28);
+      border-radius: 10px;
+      padding: 8px 6px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-sub);
+      font-weight: 700;
+    }
+
+    .mini-slot.pulled {
+      border-color: var(--purple-bright);
+      background: rgba(168, 85, 247, 0.18);
+      color: var(--text);
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 盲盒封面 -->
+    <section class="blindbox-card" id="startView">
+      <span class="series-tag">✦ BADTZ-MARU BLIND BOX · 6 題盲盒測驗</span>
+      <h1>一起來拆<span>酷企鵝盲盒</span>吧！<br />抽出最適合你的酷企鵝🕶️🐧</h1>
+      <p class="desc">
+        回答 6 道選擇題，拆開酷企鵝盲盒，看看哪一種哈娜得不到的酷企鵝最適合你&gt;&lt;！
+      </p>
+
+      <div class="lineup-grid">
+        <div class="lineup-slot"><span class="lineup-code">01 / 萌萌惡魔斗篷</span>紫惡魔幻酷企鵝</div>
+        <div class="lineup-slot"><span class="lineup-code">02 / 萬聖節限定</span>白骷髏酷企鵝</div>
+        <div class="lineup-slot"><span class="lineup-code">03 / Pingu揹著小酷酷</span>Double鵝酷企鵝</div>
+        <div class="lineup-slot"><span class="lineup-code">04 / Best最酷主角</span>I'm the best酷企鵝</div>
+      </div>
+
+      <button class="btn btn-purple" id="startBtn">START 開始抽盲盒（6 題）</button>
+    </section>
+
+    <!-- 6 題測驗 -->
+    <section class="blindbox-card hidden" id="quizView">
+      <div class="progress-top">
+        <span id="qStep">盲盒線索 1 / 6</span>
+        <span id="qPct">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="qBar"></div>
+      </div>
+      <h2 class="q-title" id="qTitle"></h2>
+      <div class="options-grid" id="qOptions"></div>
+      <div style="margin-top:20px; display:flex; justify-content:space-between; align-items:center;">
+        <button class="btn" id="backBtn">← 上一題</button>
+        <span style="font-size:0.82rem; color:var(--text-sub);">點選選項自動進入下一題</span>
+      </div>
+    </section>
+
+    <!-- 拆盒結果 -->
+    <section class="blindbox-card hidden" id="resultView">
+      <div class="reveal-box">
+        <span class="rarity-pill" id="figRarity"></span>
+        <div id="figMedia"></div>
+        <h2 class="fig-name" id="figName"></h2>
+        <p class="fig-quote" id="figQuote"></p>
+      </div>
+
+      <div class="trait-box">
+        <h3>這款酷企鵝為什麼最適合你？</h3>
+        <p id="figDesc"></p>
+      </div>
+
+      <div style="font-size:0.84rem; font-weight:800; color:var(--purple-bright); margin-bottom:8px;">
+        盲盒圖鑑收集進度
+      </div>
+      <div class="collection-strip" id="collectionStrip"></div>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-purple" id="reopenBtn">🎲 再拆一盒</button>
+        <a class="btn" id="watchCartoonBtn" href="http://www.youtube.com/watch?v=j5rThoEZYK0" target="_blank" rel="noopener noreferrer">🎬 點我觀看酷企鵝卡通</a>
+        <button class="btn" id="copyResultBtn">📋 複製抽盒結果</button>
+      </div>
+      <p id="copyMsg" style="margin:10px 0 0; font-size:0.85rem; font-weight:700; color:var(--purple-bright);"></p>
+    </section>
+  </div>
+
+  <script>
+    // 請將四張酷企鵝照片放進同層的 images/ 資料夾，檔名對應下方 photo 路徑：
+    // 款式 01 - 惡魔斗篷 -> ./images/badtz-01.jpg
+    // 款式 02 - 高校龐克 -> ./images/badtz-02.png
+    // 款式 03 - Pingu聯名 -> ./images/badtz-03.jpg
+    // 款式 04 - 我是主角 -> ./images/badtz-04.jpg
+    const figures = {
+      devil: {
+        id: "devil",
+        rarity: "款式 01 // 萌萌惡魔斗篷",
+        name: "款式 01 - 紫惡魔幻酷企鵝",
+        photo: "./images/badtz-01.jpg",
+        quote: "「披上紫惡魔斗篷，壞笑一下也超迷人。」",
+        desc: "你帶點神秘感與反差魅力，越是暗色調或帶點小惡魔氣場的風格越符合你，你就是壞的讓人心癢癢的人！。款式 01 紫惡魔幻酷企鵝穿起紫系斗篷與小角頭飾，最適合有個性又不按牌理出牌的你。"
+      },
+      punk: {
+        id: "punk",
+        rarity: "款式 02 // 萬聖節限定",
+        name: "款式 02 - 白骷髏酷企鵝",
+        photo: "./images/badtz-02.png",
+        quote: "「特別節日的特別款，給人驚喜又惹人愛。」",
+        desc: "你總會被特別的事物所吸引，也期待能用自己的方式展現不同，因此款式 02 白骷髏酷企鵝是萬聖節限定版，臉上具有特色的小裝飾，最適合你的特別氣質。"
+      },
+      pingu: {
+        id: "pingu",
+        rarity: "款式 03 // Pingu背著小酷酷",
+        name: "款式 03 - Duble鵝酷企鵝",
+        photo: "./images/badtz-03.jpg",
+        quote: "「雙倍企鵝合體，經典溫暖又可愛。」",
+        desc: "你總帶給人溫暖與安全感，也喜歡輕鬆的氛圍。款式 03 Pingu背著小酷酷的經典聯名組合，最適合善良可愛、讓人止不住想要親近的你。"
+      },
+      main: {
+        id: "main",
+        rarity: "款式 04 // Best最酷主角",
+        name: "款式 04 - I'm the best酷企鵝",
+        photo: "./images/badtz-04.jpg",
+        quote: "「舞台聚光燈打過來，最萌的的主角就是我！」",
+        desc: "很有想法的你任何時刻都很有存在感，是讓人很安心的小太陽。款式 04 I'm the best酷企鵝斜背亮眼緞帶，最適合天生自帶主角光環的你。"
+      }
+    };
+
+    const questions = [
+      {
+        q: "1. 拆開盲盒的第一眼，哪一種造型最讓你驚喜？",
+        options: [
+          { label: "服裝與臉上的特殊細節裝飾", scores: { punk: 3 } },
+          { label: "與經典的碰撞可愛又很驚喜", scores: { pingu: 3 } },
+          { label: "搞怪有趣又自信萌的讓人心癢癢", scores: { main: 3 } },
+          { label: "黑暗魔幻與閃亮可愛的外型", scores: { devil: 3 } }
+        ]
+      },
+      {
+        q: "2. 面對無聊小組作業，你通常會怎麼做？",
+        options: [
+          { label: "照自己的方法做，把枯燥的事變有趣。", scores: { punk: 3 } },
+          { label: "提出更有趣的想法，帶領大家照著最帥最好玩的節奏走。", scores: { main: 3 } },
+          { label: "表面配合，心裡的小壞蛋已經在偷偷作祟。", scores: { devil: 3 } },
+          { label: "想著趕緊做完就可以做自己喜歡有趣的事了。", scores: { pingu: 3 } }
+        ]
+      },
+      {
+        q: "3. 朋友眼中的你，最常出現哪一種特質？",
+        options: [
+          { label: "善於觀察與行動，雖然比較少出聲但其實都默默的關心著大家。", scores: { devil: 3 } },
+          { label: "常有一些讓人哭笑不得的發言與特別舉動，偏偏只有你做起來最對味。", scores: { punk: 3 } },
+          { label: "很溫暖也很細心，總能留意到大家沒發現的小細節，讓人相處起來很舒服。", scores: { pingu: 3 } },
+          { label: "關鍵時刻是很靠譜的存在，事情交給你讓人很安心。", scores: { main: 3 } }
+        ]
+      },
+      {
+        q: "4. 如果今晚要參加一個派對，你最喜歡哪種氛圍？",
+        options: [
+          { label: "低調又神秘，讓人感到好奇，想立刻進去參加！", scores: { devil: 3 } },
+          { label: "輕鬆、好玩、明亮溫暖的零食甜點派對。", scores: { pingu: 3 } },
+          { label: "充滿節奏感的音樂派對，讓人忍不住跟著音樂動滋動。", scores: { main: 3 } },
+          { label: "有主題的Dress Code Party，大家的服裝都好有創意。", scores: { punk: 3 } }
+        ]
+      },
+      {
+        q: "5. 一個人在夜晚的路上，你戴上耳機並會播放哪種歌曲？",
+        options: [
+          { label: "副歌一開始就讓人不自覺舞動，街道就是你的紅毯秀。", scores: { main: 3 } },
+          { label: "擁有特殊風格的獨立音樂，享受於欣賞音樂的時刻。", scores: { punk: 3 } },
+          { label: "輕鬆舒適的Chill Music，邊走邊晃回到舒服的小家就覺得心情很好。", scores: { pingu: 3 } },
+          { label: "擁有特殊風格的獨立音樂，享受於欣賞音樂的時刻。", scores: { punk: 3 } }
+        ]
+      },
+      {
+        q: "6. 最後一題！哪一句話最像你抽到不喜歡款式的內心 OS？",
+        options: [
+          { label: "「我要在怒抽一百個抽到喜歡的為止！」", scores: { devil: 3 } },
+          { label: "「只要是酷企鵝都很萌！（花0.5秒接受事實）」", scores: { pingu: 3 } },
+          { label: "「如此幸運的我一定會抽到喜歡的，如果下個不是喜歡的就立刻收手！」", scores: { main: 3 } },
+          { label: "「好吧，仔細看這一款也挺可愛的。」", scores: { punk: 3 } }
+        ]
+      }
+    ];
+
+    let stepIdx = 0;
+    const answers = new Array(questions.length).fill(null);
+    const pulledSet = new Set();
+
+    const startView = document.getElementById("startView");
+    const quizView = document.getElementById("quizView");
+    const resultView = document.getElementById("resultView");
+
+    function showView(target) {
+      [startView, quizView, resultView].forEach(v => v.classList.add("hidden"));
+      target.classList.remove("hidden");
+    }
+
+    function renderFigMedia(key) {
+      const fig = figures[key];
+      if (fig.photo) {
+        return `<img src="${fig.photo}" alt="${fig.name}" class="fig-photo" onerror="this.outerHTML='<div class=\\'fig-fallback\\'><span>找不到照片</span><span>請確認 ${fig.photo} 是否存在</span></div>'" />`;
+      }
+      return `
+        <div class="fig-fallback">
+          <span>尚未設定照片</span>
+          <span>可放至 ${fig.photo}</span>
+        </div>
+      `;
+    }
+
+    function renderQuestion() {
+      const item = questions[stepIdx];
+      const pct = Math.round((stepIdx / questions.length) * 100);
+      document.getElementById("qStep").textContent = `盲盒線索 ${stepIdx + 1} / ${questions.length}`;
+      document.getElementById("qPct").textContent = `${pct}%`;
+      document.getElementById("qBar").style.width = `${pct}%`;
+      document.getElementById("qTitle").textContent = item.q;
+      document.getElementById("backBtn").disabled = stepIdx === 0;
+
+      const letters = ["A", "B", "C", "D"];
+      document.getElementById("qOptions").innerHTML = item.options.map((opt, idx) => {
+        const picked = answers[stepIdx] === idx;
+        return `
+          <button class="opt-btn ${picked ? "active" : ""}" data-opt="${idx}">
+            <span class="opt-badge">${letters[idx]}</span>
+            <span>${opt.label}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function openBlindBox() {
+      const totals = { devil: 0, punk: 0, pingu: 0, main: 0 };
+      answers.forEach((optIdx, qIdx) => {
+        if (optIdx === null) return;
+        const sc = questions[qIdx].options[optIdx].scores;
+        Object.keys(sc).forEach(k => {
+          totals[k] += sc[k];
+        });
+      });
+
+      const order = ["devil", "punk", "pingu", "main"];
+      let winnerKey = order[0];
+      order.forEach(k => {
+        if (totals[k] > totals[winnerKey]) winnerKey = k;
+      });
+
+      pulledSet.add(winnerKey);
+      const fig = figures[winnerKey];
+
+      document.getElementById("qBar").style.width = "100%";
+      document.getElementById("figRarity").textContent = fig.rarity;
+      document.getElementById("figMedia").innerHTML = renderFigMedia(winnerKey);
+      document.getElementById("figName").textContent = fig.name;
+      document.getElementById("figQuote").textContent = fig.quote;
+      document.getElementById("figDesc").textContent = fig.desc;
+      document.getElementById("copyMsg").textContent = "";
+
+      document.getElementById("collectionStrip").innerHTML = order.map(k => {
+        const unlocked = pulledSet.has(k);
+        return `
+          <div class="mini-slot ${unlocked ? "pulled" : ""}">
+            ${unlocked ? "✦ " + figures[k].name.replace("酷企鵝", "") : "??? 未拆出"}
+          </div>
+        `;
+      }).join("");
+
+      resultView.dataset.share = `【一起來拆酷企鵝盲盒吧！抽出最適合你的酷企鵝🕶️🐧】我抽到了「${fig.name}」${fig.quote}`;
+      showView(resultView);
+    }
+
+    document.getElementById("startBtn").addEventListener("click", () => {
+      stepIdx = 0;
+      answers.fill(null);
+      renderQuestion();
+      showView(quizView);
+    });
+
+    document.getElementById("qOptions").addEventListener("click", (e) => {
+      const btn = e.target.closest(".opt-btn");
+      if (!btn) return;
+      answers[stepIdx] = Number(btn.dataset.opt);
+      renderQuestion();
+
+      setTimeout(() => {
+        if (stepIdx < questions.length - 1) {
+          stepIdx += 1;
+          renderQuestion();
+        } else {
+          openBlindBox();
+        }
+      }, 150);
+    });
+
+    document.getElementById("backBtn").addEventListener("click", () => {
+      if (stepIdx > 0) {
+        stepIdx -= 1;
+        renderQuestion();
+      }
+    });
+
+    document.getElementById("reopenBtn").addEventListener("click", () => {
+      stepIdx = 0;
+      answers.fill(null);
+      renderQuestion();
+      showView(quizView);
+    });
+
+    document.getElementById("copyResultBtn").addEventListener("click", async () => {
+      const txt = resultView.dataset.share || "";
+      try {
+        await navigator.clipboard.writeText(txt);
+        document.getElementById("copyMsg").textContent = "✓ 已複製盲盒抽中結果！";
+      } catch {
+        document.getElementById("copyMsg").textContent = txt;
+      }
+    });
+  </script>
+</body>
+</html>
