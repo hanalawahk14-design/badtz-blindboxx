@@ -2,12 +2,13 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NF6JCX3X"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NF6JCX3X"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
   <title>一起來拆酷企鵝盲盒吧！抽出最適合你的酷企鵝🕶️🐧</title>
   <style>
     :root {
@@ -23,7 +24,7 @@
       --glow: 0 0 24px rgba(168, 85, 247, 0.28);
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
     }
 
@@ -99,12 +100,12 @@
       font-size: 0.98rem;
     }
 
-    /* 封面四款預覽 */
+    /* 封面四款常駐預覽 + 隱藏版提示 */
     .lineup-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 10px;
-      margin-bottom: 22px;
+      margin-bottom: 10px;
     }
 
     @media (max-width: 600px) {
@@ -130,6 +131,18 @@
       font-size: 0.75rem;
       font-weight: 900;
       margin-bottom: 4px;
+    }
+
+    .secret-hint {
+      background: rgba(168, 85, 247, 0.1);
+      border: 1px dashed rgba(192, 132, 252, 0.55);
+      border-radius: 12px;
+      padding: 9px 12px;
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--purple-bright);
+      margin-bottom: 22px;
     }
 
     .btn {
@@ -261,6 +274,11 @@
       animation: popIn 0.35s ease;
     }
 
+    .reveal-box.secret-box {
+      border-color: #E879F9;
+      box-shadow: inset 0 0 40px rgba(232, 121, 249, 0.22), 0 0 24px rgba(168, 85, 247, 0.4);
+    }
+
     @keyframes popIn {
       0% { opacity: 0; transform: scale(0.94); }
       100% { opacity: 1; transform: scale(1); }
@@ -345,12 +363,12 @@
 
     .collection-strip {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       gap: 8px;
       margin-bottom: 20px;
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 720px) {
       .collection-strip {
         grid-template-columns: repeat(2, 1fr);
       }
@@ -394,6 +412,7 @@
         <div class="lineup-slot"><span class="lineup-code">03 / Pingu揹著小酷酷</span>Double鵝酷企鵝</div>
         <div class="lineup-slot"><span class="lineup-code">04 / Best最酷主角</span>I'm the best酷企鵝</div>
       </div>
+      <div class="secret-hint">✦ 神秘隱藏版（款式 05）</div>
 
       <button class="btn btn-purple" id="startBtn">START 開始抽盲盒（6 題）</button>
     </section>
@@ -417,7 +436,7 @@
 
     <!-- 拆盒結果 -->
     <section class="blindbox-card hidden" id="resultView">
-      <div class="reveal-box">
+      <div class="reveal-box" id="revealBox">
         <span class="rarity-pill" id="figRarity"></span>
         <div id="figMedia"></div>
         <h2 class="fig-name" id="figName"></h2>
@@ -444,11 +463,8 @@
   </div>
 
   <script>
-    // 請將四張酷企鵝照片放進同層的 images/ 資料夾，檔名對應下方 photo 路徑：
-    // 款式 01 - 惡魔斗篷 -> ./images/badtz-01.jpg
-    // 款式 02 - 高校龐克 -> ./images/badtz-02.png
-    // 款式 03 - Pingu聯名 -> ./images/badtz-03.jpg
-    // 款式 04 - 我是主角 -> ./images/badtz-04.jpg
+    const QUIZ_URL = "https://hanalawahk14-design.github.io/badtz-blindboxx/";
+
     const figures = {
       devil: {
         id: "devil",
@@ -481,6 +497,14 @@
         photo: "./images/badtz-04.jpg",
         quote: "「舞台聚光燈打過來，最萌的的主角就是我！」",
         desc: "很有想法的你任何時刻都很有存在感，是讓人很安心的小太陽。款式 04 I'm the best酷企鵝斜背亮眼緞帶，最適合天生自帶主角光環的你。"
+      },
+      secret: {
+        id: "secret",
+        rarity: "款式 05 // 神秘隱藏版 ★",
+        name: "款式 05 - 酷企鵝全制霸隱藏款",
+        photo: "./images/badtz-secret.png",
+        quote: "「萬人迷酷企鵝，酷酷界的老大！」",
+        desc: "你在每一題都展現出均衡又獨特的選擇，完全不被單一標籤框住！這個隱藏版酷企鵝老大就是送給最特別的你的驚喜，祝大家年末愉快！"
       }
     };
 
@@ -527,7 +551,7 @@
           { label: "副歌一開始就讓人不自覺舞動，街道就是你的紅毯秀。", scores: { main: 3 } },
           { label: "擁有特殊風格的獨立音樂，享受於欣賞音樂的時刻。", scores: { punk: 3 } },
           { label: "輕鬆舒適的Chill Music，邊走邊晃回到舒服的小家就覺得心情很好。", scores: { pingu: 3 } },
-          { label: "擁有特殊風格的獨立音樂，享受於欣賞音樂的時刻。", scores: { punk: 3 } }
+          { label: "富有節奏感的嘻哈音樂，整條街你就是最潮的仔！", scores: { devil: 3 } }
         ]
       },
       {
@@ -598,14 +622,22 @@
         });
       });
 
-      const order = ["devil", "punk", "pingu", "main"];
-      let winnerKey = order[0];
-      order.forEach(k => {
-        if (totals[k] > totals[winnerKey]) winnerKey = k;
-      });
+      const baseOrder = ["devil", "punk", "pingu", "main"];
+      const allEqual = baseOrder.every(k => totals[k] === totals[baseOrder[0]]);
+
+      let winnerKey = baseOrder[0];
+      if (allEqual) {
+        winnerKey = "secret";
+      } else {
+        baseOrder.forEach(k => {
+          if (totals[k] > totals[winnerKey]) winnerKey = k;
+        });
+      }
 
       pulledSet.add(winnerKey);
       const fig = figures[winnerKey];
+      const revealBox = document.getElementById("revealBox");
+      revealBox.classList.toggle("secret-box", winnerKey === "secret");
 
       document.getElementById("qBar").style.width = "100%";
       document.getElementById("figRarity").textContent = fig.rarity;
@@ -615,7 +647,8 @@
       document.getElementById("figDesc").textContent = fig.desc;
       document.getElementById("copyMsg").textContent = "";
 
-      document.getElementById("collectionStrip").innerHTML = order.map(k => {
+      const fullOrder = ["devil", "punk", "pingu", "main", "secret"];
+      document.getElementById("collectionStrip").innerHTML = fullOrder.map(k => {
         const unlocked = pulledSet.has(k);
         return `
           <div class="mini-slot ${unlocked ? "pulled" : ""}">
@@ -624,7 +657,8 @@
         `;
       }).join("");
 
-      resultView.dataset.share = `【一起來拆酷企鵝盲盒吧！抽出最適合你的酷企鵝🕶️🐧】我抽到了「${fig.name}」${fig.quote}`;
+      const shareUrl = window.location.href.startsWith("http") ? window.location.href : QUIZ_URL;
+      resultView.dataset.share = `【一起來拆酷企鵝盲盒吧！抽出最適合你的酷企鵝🕶️🐧】我抽到了「${fig.name}」${fig.quote}\n👉 立即來拆盲盒：${shareUrl}`;
       showView(resultView);
     }
 
@@ -669,7 +703,7 @@
       const txt = resultView.dataset.share || "";
       try {
         await navigator.clipboard.writeText(txt);
-        document.getElementById("copyMsg").textContent = "✓ 已複製盲盒抽中結果！";
+        document.getElementById("copyMsg").textContent = "✓ 已複製盲盒抽中結果與測驗連結！";
       } catch {
         document.getElementById("copyMsg").textContent = txt;
       }
