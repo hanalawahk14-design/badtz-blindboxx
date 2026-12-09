@@ -501,10 +501,10 @@
       secret: {
         id: "secret",
         rarity: "款式 05 // 神秘隱藏版 ★",
-        name: "款式 05 - 酷企鵝全制霸隱藏款",
+       name: "款式 05 - 酷企鵝全制霸隱藏款",
         photo: "./images/badtz-secret.png",
         quote: "「萬人迷酷企鵝，酷酷界的老大！」",
-        desc: "你在每一題都展現出均衡又獨特的選擇，完全不被單一標籤框住！這個隱藏版酷企鵝老大就是送給最特別的你的驚喜，祝大家年末愉快！"
+        desc: "你在每一題都展現出均衡的選擇，完全不被單一標籤框住！這個隱藏版酷企鵝老大就是送給最特別的你的驚喜，祝大家年末愉快！"
       }
     };
 
@@ -623,10 +623,10 @@
       });
 
       const baseOrder = ["devil", "punk", "pingu", "main"];
-      const allEqual = baseOrder.every(k => totals[k] === totals[baseOrder[0]]);
+      const hitAllFour = baseOrder.every(k => totals[k] > 0);
 
       let winnerKey = baseOrder[0];
-      if (allEqual) {
+      if (hitAllFour) {
         winnerKey = "secret";
       } else {
         baseOrder.forEach(k => {
